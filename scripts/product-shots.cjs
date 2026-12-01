@@ -1,7 +1,8 @@
 // Screenshots for Pinewood Control's page on qstored.org (no5tyle/qstored: shots/pinewood-control, made into site/img/products/pinewood-control), from a demo
 // derby on the local API (Firebase emulators, started fresh). Run the backend (`npm run dev` in backend/) and the
-// frontend (`VITE_FIREBASE_API_KEY=fake VITE_AUTH_EMULATOR_HOST=127.0.0.1:9099 npx vite --port 5173` in frontend/),
-// then:
+// frontend (`VITE_FIREBASE_API_KEY=fake VITE_AUTH_EMULATOR_HOST=127.0.0.1:9099 VITE_SIGN_IN_PAGE=http://localhost:8767/sign-in
+// npx vite --port 5173` in frontend/), with no5tyle/qstored-account checked out beside this repo (signing in goes
+// through its sign-in page, whose local copy is started here), then:
 //
 //   node scripts/product-shots.cjs ../qstored/shots/pinewood-control
 //
@@ -30,11 +31,21 @@ const CUBS = [
   await p.waitForSelector('h1');
   await shot(p, 'home');
 
-  // Sign in as Akela by email link
+  // Sign in as Akela by email link, on the account site's sign-in page (as every qStored app does), and back here
+  const ACCOUNT_SITE = 'http://localhost:8767';
+  if (!(await fetch(`${ACCOUNT_SITE}/`).then((r) => r.ok, () => false))) {
+    const server = require('child_process').spawn(process.execPath, [require('path').join(__dirname, '..', '..', 'qstored-account', 'tests', 'serve.js')], { env: { ...process.env, PORT: '8767' }, stdio: 'ignore' });
+    server.unref();   // it doesn't keep this script going
+    process.on('exit', () => server.kill());
+    for (let i = 0; i < 50 && !(await fetch(`${ACCOUNT_SITE}/`).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 100));
+  }
+  await ctx.route(`${ACCOUNT_SITE}/js/config.js`, (route) => route.fulfill({ contentType: 'text/javascript',
+    body: `window.QSTORED_CONFIG = ${JSON.stringify({ apiBase: 'http://localhost:8080', firebaseApiKey: 'fake', authEmulatorHost: AUTH.replace(/^https?:\/\//, '') })};` }));
   await p.goto(`${BASE}/login`);
-  await p.fill('input[type=email]', 'akela@example.com');
-  await p.click('text=Email me a sign-in link');
-  await p.waitForSelector("text=We've sent a sign-in link");
+  await p.waitForURL(`${ACCOUNT_SITE}/sign-in?**`);
+  await p.fill('#signInEmail', 'akela@example.com');
+  await p.click('#btnSendLink');
+  await p.waitForSelector('text=Check your email');
   const codes = await (await fetch(`${AUTH}/emulator/v1/projects/${PROJECT}/oobCodes`)).json();
   const link = new URL(codes.oobCodes.at(-1).oobLink);
   const cont = new URL(link.searchParams.get('continueUrl'));

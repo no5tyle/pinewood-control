@@ -23,6 +23,8 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@v5
+      - name: The shared files (from no5tyle/qstored-shared) haven't been edited here
+        run: node scripts/check-shared.mjs
       - uses: actions/setup-node@v5
         with:
           node-version: 22

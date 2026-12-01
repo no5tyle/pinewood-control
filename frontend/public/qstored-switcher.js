@@ -1,3 +1,4 @@
+/* qstored-shared 242bd71 · qstored-switcher.js · sha256:47d08c869d144b5e · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
 /*
   The qStored app switcher, at the top left of every qStored site, in place of its own icon:
 

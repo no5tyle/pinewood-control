@@ -1,3 +1,4 @@
+/* qstored-shared 242bd71 · qstored-switcher.css · sha256:5432ab2ea5355ee5 · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
 /*
   The qStored app switcher (js/qstored-switcher.js). It uses the page's own colours where the page has
   the shared ones (no5tyle.css: --surface, --text, --muted, --hover, --border, --tint), and its own otherwise.

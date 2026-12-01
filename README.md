@@ -54,7 +54,7 @@ How it works: the browser talks to the timer over the [Web Serial API](https://d
 - Socket.IO client
 - QR tools: `qrcode`, `html5-qrcode`
 - Web Serial (Chrome and Edge) for the optional electronic timer
-- Sign-in with qStored accounts (email link, a password added on the account site, or Microsoft), through Firebase Authentication's REST API: `src/shared/account.ts`
+- Sign-in with qStored accounts, on the account site's sign-in page (`account.qstored.org/sign-in`) every qStored app sends people to: [qstored-shared](https://github.com/no5tyle/qstored-shared)'s session (`frontend/src/shared/qs-session.js`, a copy, as is the app switcher: change them there and sync; CI checks they aren't edited here), used by `frontend/src/shared/account.ts`. Locally, set `VITE_SIGN_IN_PAGE=http://localhost:8767/sign-in` and run the account site's local copy
 
 **Backend** (`backend/`, on Cloud Run as `pinewood-api`)
 - Node.js 22, Express 5, Socket.IO, Zod
