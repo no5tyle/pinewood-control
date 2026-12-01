@@ -54,7 +54,7 @@ How it works: the browser talks to the timer over the [Web Serial API](https://d
 - Socket.IO client
 - QR tools: `qrcode`, `html5-qrcode`
 - Web Serial (Chrome and Edge) for the optional electronic timer
-- Sign-in with qStored accounts (email link, or Microsoft), through Firebase Authentication's REST API: `src/shared/account.ts`
+- Sign-in with qStored accounts (email link, a password added on the account site, or Microsoft), through Firebase Authentication's REST API: `src/shared/account.ts`
 
 **Backend** (`backend/`, on Cloud Run as `pinewood-api`)
 - Node.js 22, Express 5, Socket.IO, Zod

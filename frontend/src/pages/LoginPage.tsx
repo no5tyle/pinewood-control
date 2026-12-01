@@ -1,5 +1,6 @@
 /*
-  Signing in with a qStored account: with Microsoft, or by a link sent by email. Sign-in links and
+  Signing in with a qStored account: with Microsoft, a password (added on the account site), or by a link sent by
+  email. Sign-in links and
   Microsoft both come back to this page, which finishes signing in.
 */
 import type { FormEvent } from "react";
@@ -16,7 +17,10 @@ import {
   microsoftSignInOffered,
   pendingEmail,
   sendSignInLink,
+  signInWithPassword,
   startMicrosoftSignIn,
+  usualMethod,
+  ACCOUNT_SITE,
 } from "../shared/account";
 
 type Stage = "choose" | "sent" | "confirm" | "working";
@@ -28,6 +32,8 @@ export function LoginPage() {
   const [stage, setStage] = useState<Stage>("choose");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [withPassword, setWithPassword] = useState(usualMethod() === "password");
+  const [password, setPassword] = useState("");
   const code = useRef(emailLinkCode());
   const started = useRef(false);
 
@@ -83,6 +89,17 @@ export function LoginPage() {
   const sendLink = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
+    if (withPassword) {
+      setStage("working");
+      try {
+        await signInWithPassword(email.trim(), password);
+        await finish();
+      } catch (err) {
+        setStage("choose");
+        setError((err as Error).message);
+      }
+      return;
+    }
     setStage("working");
     try {
       await sendSignInLink(email.trim());
@@ -136,8 +153,8 @@ export function LoginPage() {
           <>
             <p className="muted">
               {microsoftSignInOffered
-                ? "Sign in with your Microsoft account, or get a link to sign in by email."
-                : "We'll email you a link to sign in."}{" "}
+                ? "Sign in with your Microsoft account, get a link to sign in by email, or use your password if you've added one."
+                : "We'll email you a link to sign in, or use your password if you've added one."}{" "}
               One qStored account keeps your events and Race Patrols on any device.
             </p>
             {notice ? <p role="status">{notice}</p> : null}
@@ -149,10 +166,24 @@ export function LoginPage() {
             ) : null}
             <form onSubmit={sendLink} className="stack">
               <label>
-                Email <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                Email <input type="email" name="username" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
               </label>
-              <button type="submit">Email me a sign-in link</button>
+              {withPassword ? (
+                <label>
+                  Password{" "}
+                  <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required autoFocus={!!email} />
+                </label>
+              ) : null}
+              <button type="submit">{withPassword ? "Sign in" : "Email me a sign-in link"}</button>
             </form>
+            <button type="button" className="link-btn" onClick={() => { setWithPassword(!withPassword); setError(""); }}>
+              {withPassword ? "Email me a link instead" : "Sign in with a password"}
+            </button>
+            {withPassword ? (
+              <p className="muted small">
+                Forgotten it, or never added one? Use an email link, then set a password on your <a href={ACCOUNT_SITE}>account page</a>.
+              </p>
+            ) : null}
           </>
         )}
         {error ? <p className="error" role="alert">{error}</p> : null}

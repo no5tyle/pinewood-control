@@ -1,5 +1,5 @@
 /*
-  qStored accounts: signing in by email link or with Microsoft, through Firebase Authentication's REST
+  qStored accounts: signing in by email link, password or with Microsoft, through Firebase Authentication's REST
   API (so no outside script is loaded), the same as qStored's other apps. Signing in here signs in every
   qStored site, and the other way round (see syncShared).
 
@@ -189,6 +189,39 @@ export function emailLinkCode(): string | null {
 }
 
 export const pendingEmail = () => store.get<string>(PENDING_KEY);
+
+/*
+  A password as well as the email link: added on the account site (account.qstored.org) once signed in by link or
+  Microsoft, then usable on any qStored site. Nobody makes an account with one: Firebase would let anyone, for any
+  address, unconfirmed, and the API turns those away.
+*/
+const METHOD_KEY = "qstored.pinewood.method"; // 'password' once someone signs in with one here: offered first
+export const ACCOUNT_SITE = "https://account.qstored.org/";
+export const usualMethod = () => store.get<string>(METHOD_KEY);
+
+export async function signInWithPassword(email: string, password: string) {
+  let r: SignInAnswer;
+  try {
+    r = await firebaseCall("identitytoolkit.googleapis.com", "/v1/accounts:signInWithPassword", { email, password, returnSecureToken: true });
+  } catch (err) {
+    const code = (err as ShownError).code ?? "";
+    if (!code) throw err; // couldn't reach Firebase
+    throw new ShownError(
+      /^(INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL|MISSING_PASSWORD)/.test(code)
+        ? "That email and password don't match. No password yet? Sign in with an email link, then add one on your account page."
+        : code.startsWith("TOO_MANY_ATTEMPTS")
+          ? "Too many tries. Wait a few minutes, or sign in with an email link."
+          : code.startsWith("USER_DISABLED")
+            ? "This account has been turned off. Contact us if that seems wrong."
+            : /^(OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED)/.test(code)
+              ? "Signing in with a password isn't turned on yet. Use an email link."
+              : "You couldn't be signed in. Try again, or use an email link.",
+      code,
+    );
+  }
+  store.set(METHOD_KEY, "password");
+  setSession(sessionFrom(r, email));
+}
 
 export async function completeEmailLink(email: string, oobCode: string) {
   let r: SignInAnswer;
