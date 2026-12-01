@@ -1,16 +1,8 @@
 /*
- * On a big screen (a 4K monitor shows 3840 CSS pixels across) everything is scaled up, so it's the size it is on a laptop.
- * `zoom` scales every length, so only viewport units need telling: use var(--vh) and var(--dvh) for the screen's height.
- * The same block is in every qStored app's stylesheet. (The kiosk, on a TV, is scaled the same way.)
+ * The screen's height for layouts: var(--vh) (and var(--dvh)). Big screens aren't scaled up: the operating system's
+ * display scaling already sizes things for the screen, as in the Program Builder.
  */
-:root { --z: 1; --vh: 100vh; --dvh: 100dvh; }
-@media (min-width: 2200px) { :root { --z: 1.25; } }
-@media (min-width: 2800px) { :root { --z: 1.5; } }
-@media (min-width: 3400px) { :root { --z: 1.75; } }
-@media (min-width: 3800px) { :root { --z: 2; } }
-@media (min-width: 4800px) { :root { --z: 2.5; } }
-html { zoom: var(--z); --vh: calc(100vh / var(--z)); --dvh: calc(100dvh / var(--z)); }
-@media print { html { zoom: 1; } }
+:root { --vh: 100vh; --dvh: 100dvh; }
 
 /*
   Pinewood Control's styles. The look it shares with no5tyle's other apps (Apple's system colours
