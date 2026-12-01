@@ -105,6 +105,7 @@ jobs:
           VITE_API_ORIGIN: ${{ vars.API_ORIGIN }}
           VITE_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
           VITE_MICROSOFT_SIGN_IN: ${{ vars.MICROSOFT_SIGN_IN }}
+          VITE_VERSION: ${{ github.sha }}
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER }}

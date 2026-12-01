@@ -2770,3 +2770,14 @@ button.danger-solid {
 .auth-card .small {
   font-size: 0.85rem;
 }
+
+/* The version (the commit this copy was built from), at the foot of the menu */
+.menu-version {
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem 0.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}

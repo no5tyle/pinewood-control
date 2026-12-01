@@ -112,6 +112,9 @@ function initialsOf(name: string): string {
   the name and one menu button holding everything. On the kiosk (onRelink given) it shrinks to a small
   glass capsule in the corner, out of the way of the big screen.
 */
+/** The commit this copy was built from (set when it's deployed), at the foot of the menu */
+const VERSION = ((import.meta.env.VITE_VERSION as string | undefined) ?? "").slice(0, 7);
+
 export function AppHeader({ onRelink }: { onRelink?: () => void }) {
   const { user, logout } = useAuth();
   const location = useLocation();
@@ -240,6 +243,11 @@ export function AppHeader({ onRelink }: { onRelink?: () => void }) {
                     </NavLink>
                   </>
                 )}
+                {VERSION ? (
+                  <div className="menu-version" title="The commit this copy of Pinewood Control was built from">
+                    Version {VERSION}
+                  </div>
+                ) : null}
               </div>
             </>
           ) : null}
