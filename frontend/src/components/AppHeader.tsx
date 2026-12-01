@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { BackendStatusBanner } from "./BackendStatusBanner";
 import { quickStartOpenEventName } from "../shared/events";
@@ -78,182 +78,126 @@ function BrandMark() {
   );
 }
 
-function MenuIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="currentColor" d="M4 6.5h16v2H4zm0 4.5h16v2H4zm0 4.5h16v2H4z" />
-    </svg>
-  );
-}
-
-function LogoutIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M10 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8v-2h8V6h-8V4Zm-1.6 3.6L9.8 9l-2 2H16v2H7.8l2 2-1.4 1.4L4 12l4.4-4.4Z"
-      />
-    </svg>
-  );
-}
-
-/** Up to two letters for the profile button: "Sam Leader" is SL */
-function initialsOf(name: string): string {
-  const parts = name.split(/\s+/).filter(Boolean);
-  return parts
-    .filter((_, i) => i === 0 || i === parts.length - 1)
-    .map((part) => part[0].toUpperCase())
-    .join("");
-}
-
 /*
-  The bar across the top of every page, in the look Pinewood Control shares with qStored's other apps.
-  On a computer: the app's name, the pages, and a profile menu at the right with Logout. On a phone:
-  the name and one menu button holding everything. On the kiosk (onRelink given) it shrinks to a small
-  glass capsule in the corner, out of the way of the big screen.
+  The bar across the top of every page: qs-frame (public/qs-frame.js), the top bar every qStored app shares, with
+  Pinewood Control's own pages in it. On a computer the pages are in the bar; on a phone, and on the kiosk, they're
+  in the profile menu (signed out, the two pages anyone can use stay in the bar, as icons). On the kiosk (onRelink
+  given) it shrinks to a small glass capsule in the corner, out of the way of the big screen.
 */
 /** The commit this copy was built from (set when it's deployed), at the foot of the menu */
 const VERSION = ((import.meta.env.VITE_VERSION as string | undefined) ?? "").slice(0, 7);
 
+type Frame = HTMLElement & { user: unknown; menuItems: unknown[] };
+
+const ICON = {
+  events: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 3M17 6h3a3 3 0 0 1-3 3",
+  patrols: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3 20a6 6 0 0 1 12 0M15 20a4 4 0 0 1 6-3.5",
+  setups: "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0",
+  help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01",
+};
+
 export function AppHeader({ onRelink }: { onRelink?: () => void }) {
   const { user, logout } = useAuth();
-  const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
   const kiosk = Boolean(onRelink);
-  const displayName = user ? user.name || user.email : "";
+  const frameRef = useRef<Frame | null>(null);
+  const narrow = useNarrow();
 
-  // Close the menu on moving to another page, or with Escape
-  useEffect(() => setMenuOpen(false), [location.pathname]);
+  const openHelp = () => window.dispatchEvent(new Event(quickStartOpenEventName));
+
+  // Who's signed in, and, on a phone or the kiosk, the pages in the profile menu
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+    const frame = frameRef.current;
+    if (!frame) return;
+    frame.user = user ? { name: user.name || "", email: user.email } : null;
+    frame.menuItems =
+      user && (narrow || kiosk)
+        ? [
+            { label: "Events", icon: ICON.events, onSelect: () => navigate("/events") },
+            { label: "Patrols", icon: ICON.patrols, onSelect: () => navigate("/patrols") },
+            { label: "Setups", icon: ICON.setups, onSelect: () => navigate("/setups") },
+            { label: "Help", icon: ICON.help, onSelect: openHelp },
+          ]
+        : [];
+  }, [user, narrow, kiosk, navigate]);
+
+  // Its Sign in, Sign out, and the name (to the start page, without leaving the app)
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const signIn = () => navigate("/login");
+    const brand = (e: MouseEvent) => {
+      if (!(e.target as Element).closest(".qf-brand") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      navigate("/");
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
-
-  const openHelp = () => {
-    setMenuOpen(false);
-    window.dispatchEvent(new Event(quickStartOpenEventName));
-  };
-
-  const pages = (
-    <>
-      <NavLink to="/events" className="nav-link">
-        <TrophyIcon />
-        <span>Events</span>
-      </NavLink>
-      {user ? (
-        <NavLink to="/patrols" className="nav-link">
-          <PatrolIcon />
-          <span>Patrols</span>
-        </NavLink>
-      ) : null}
-      {user ? (
-        <NavLink to="/setups" className="nav-link">
-          <SetupsIcon />
-          <span>Setups</span>
-        </NavLink>
-      ) : null}
-      <button type="button" className="nav-link" onClick={openHelp}>
-        <HelpIcon />
-        <span>Help</span>
-      </button>
-    </>
-  );
+    frame.addEventListener("qs-sign-in", signIn);
+    frame.addEventListener("qs-sign-out", logout);
+    frame.addEventListener("click", brand);
+    return () => {
+      frame.removeEventListener("qs-sign-in", signIn);
+      frame.removeEventListener("qs-sign-out", logout);
+      frame.removeEventListener("click", brand);
+    };
+  }, [navigate, logout]);
 
   return (
     <div className={`app-header-wrap ${kiosk ? "kiosk" : ""}`}>
-      <header className="app-header">
+      <qs-frame
+        ref={frameRef}
+        class={`app-header ${user ? "signed-in" : "signed-out"}`}
+        brand="Pinewood Control"
+        brand-sub="Race night for pinewood derbies"
+        brand-href="/"
+        version={VERSION || undefined}
+      >
         {/* The switcher between qStored's apps (public/qstored-switcher.js); the mark shows until it loads */}
         <qs-app-switcher current="pinewood">
           <BrandMark />
         </qs-app-switcher>
-        <Link to="/" className="app-brand" aria-label="Pinewood Control home">
-          <span className="brand-text">
-            <span className="brand-title">Pinewood Control</span>
-            <span className="brand-sub">Race night for pinewood derbies</span>
-          </span>
-        </Link>
-
         <nav className="app-nav" aria-label="Main">
-          {pages}
-        </nav>
-
-        <div className="app-header-actions">
-          {onRelink ? (
-            <button type="button" className="relink-btn" onClick={onRelink} aria-label="Re-pair device">
-              <LinkIcon />
-              <span>Re-pair</span>
-            </button>
+          <NavLink to="/events" className="nav-link" aria-label="Events">
+            <TrophyIcon />
+            <span>Events</span>
+          </NavLink>
+          {user ? (
+            <NavLink to="/patrols" className="nav-link">
+              <PatrolIcon />
+              <span>Patrols</span>
+            </NavLink>
           ) : null}
-          {!user ? (
-            <Link to="/login" className="login-btn">
-              Sign in
-            </Link>
+          {user ? (
+            <NavLink to="/setups" className="nav-link">
+              <SetupsIcon />
+              <span>Setups</span>
+            </NavLink>
           ) : null}
-          <button
-            type="button"
-            className={`menu-btn ${user ? "has-user" : "no-user"}`}
-            aria-haspopup="true"
-            aria-expanded={menuOpen}
-            aria-label={user ? `Menu: ${displayName}` : "Menu"}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {user ? (
-              <>
-                <span className="avatar" aria-hidden="true">
-                  {initialsOf(displayName) || "?"}
-                </span>
-                <span className="menu-name">{displayName}</span>
-              </>
-            ) : (
-              <MenuIcon />
-            )}
+          <button type="button" className="nav-link" onClick={openHelp} aria-label="Help">
+            <HelpIcon />
+            <span>Help</span>
           </button>
-          {menuOpen ? (
-            <>
-              <button type="button" className="menu-backdrop" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
-              <div className="app-menu" role="menu">
-                {user ? (
-                  <div className="menu-who">
-                    <strong>{user.name || user.email}</strong>
-                    {user.name ? <span>{user.email}</span> : null}
-                  </div>
-                ) : null}
-                <div className="menu-pages">{pages}</div>
-                {user ? (
-                  <button
-                    type="button"
-                    className="nav-link"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      logout();
-                    }}
-                  >
-                    <LogoutIcon />
-                    <span>Sign out</span>
-                  </button>
-                ) : (
-                  <>
-                    <NavLink to="/login" className="nav-link">
-                      <LogoutIcon />
-                      <span>Sign in</span>
-                    </NavLink>
-                  </>
-                )}
-                {VERSION ? (
-                  <div className="menu-version" title="The commit this copy of Pinewood Control was built from">
-                    Version {VERSION}
-                  </div>
-                ) : null}
-              </div>
-            </>
-          ) : null}
-        </div>
-      </header>
+        </nav>
+        {onRelink ? (
+          <button type="button" className="relink-btn" data-frame-end onClick={onRelink} aria-label="Re-pair device">
+            <LinkIcon />
+            <span>Re-pair</span>
+          </button>
+        ) : null}
+      </qs-frame>
       <BackendStatusBanner />
     </div>
   );
+}
+
+/** A phone-sized screen, where the pages go in the profile menu */
+function useNarrow() {
+  const query = "(max-width: 768px)";
+  const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const change = () => setNarrow(m.matches);
+    m.addEventListener("change", change);
+    return () => m.removeEventListener("change", change);
+  }, []);
+  return narrow;
 }

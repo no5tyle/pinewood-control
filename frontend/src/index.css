@@ -361,7 +361,7 @@ input[type="checkbox"] {
   }
 }
 
-/* ---------------------------------------------------------------- The bar across the top */
+/* ---------------------------------------------------------------- The bar across the top (qs-frame, styled by qstored-frame.css, then here) */
 .app-header-wrap {
   position: sticky;
   top: 0;
@@ -625,9 +625,30 @@ input[type="checkbox"] {
   }
 
   .brand-sub,
-  .app-nav,
   .menu-name,
   .login-btn {
+    display: none;
+  }
+
+  /* Signed in, the pages are in the profile menu; signed out, the two anyone can use stay here, as icons */
+  .app-header.signed-in .app-nav {
+    display: none;
+  }
+
+  .app-header.signed-out .app-nav {
+    margin-left: 0;
+  }
+
+  /* Signed out on a phone, the app's icon says which app: the room is for the pages and Sign in */
+  .app-header.signed-out .qf-brand {
+    display: none;
+  }
+
+  .app-header.signed-out .nav-link {
+    padding: 0 0.6rem;
+  }
+
+  .app-header.signed-out .nav-link span {
     display: none;
   }
 
@@ -691,6 +712,8 @@ input[type="checkbox"] {
   backdrop-filter: var(--glass-filter);
 }
 
+.app-header-wrap.kiosk .qf-brand,
+.app-header-wrap.kiosk .qf-spacer,
 .app-header-wrap.kiosk .app-brand,
 .app-header-wrap.kiosk .brand-text,
 .app-header-wrap.kiosk .app-nav,
