@@ -1,4 +1,4 @@
-/* qstored-shared 9afb200+changes · qstored-frame.css · sha256:c3fd34d5956f30eb · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
+/* qstored-shared 7ad35e6 · qstored-frame.css · sha256:4184df77f0ca15ea · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
 /*
  * The screen's height for layouts: var(--vh). Big screens aren't scaled up: the operating system's
  * display scaling already sizes things for the screen, as in the Program Builder.
@@ -60,7 +60,7 @@
   border: 0; border-radius: 50%; background: transparent; color: var(--qf-muted); cursor: pointer;
 }
 .qf-icon:hover { background: var(--qf-surface-2); color: var(--qf-text); }
-.qf-icon svg, .qf-item svg, .qf-side svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.qf-icon svg, .qf-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .qf-icon svg { width: 20px; height: 20px; }
 .qf-menu-btn { display: none; }
 
@@ -89,22 +89,9 @@
 .qf-me-head { display: flex; gap: 10px; align-items: center; padding: 8px 14px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--qf-border); min-width: 0; }
 .qf-me-head > span:last-child { min-width: 0; }
 
-/* Side menu */
-.qf-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(var(--vh) - var(--qf-top-h)); }
+/* The frame's body: the side panel (<qs-sidenav>) and the content beside it */
+.qf-body { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: calc(var(--vh) - var(--qf-top-h)); }
 body.qf-no-side .qf-body { grid-template-columns: minmax(0, 1fr); }
-.qf-side { position: sticky; top: var(--qf-top-h); height: calc(var(--vh) - var(--qf-top-h)); overflow-y: auto; padding: 12px 8px 32px; }
-.qf-side[hidden] { display: none; }
-.qf-group-title { font-size: 0.75rem; font-weight: 600; color: var(--qf-subtle); padding: 16px 12px 5px; }
-.qf-group-title:first-child { padding-top: 4px; }
-.qf-side ul { list-style: none; margin: 0; padding: 0; }
-.qf-side li a {
-  display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; border-radius: var(--qf-radius-sm);
-  color: var(--qf-muted); text-decoration: none; font-weight: 500;
-}
-.qf-side li a:hover { background: var(--qf-surface-2); color: var(--qf-text); text-decoration: none; }
-.qf-side li a[aria-current="page"] { background: var(--qf-accent-soft); color: var(--qf-accent); font-weight: 600; }
-.qf-side li a[hidden], .qf-side li:has(> a[hidden]) { display: none; }
-.qf-scrim { display: none; }
 
 /* Content and breadcrumb */
 .qf-content { padding: 20px 40px 48px; max-width: 1280px; width: 100%; box-sizing: border-box; min-width: 0; margin-inline: auto; }
@@ -117,16 +104,10 @@ body.qf-no-side .qf-body { grid-template-columns: minmax(0, 1fr); }
   .qf-menu-btn { display: grid; }
   body.qf-no-side .qf-menu-btn { display: none; }
   .qf-body { grid-template-columns: minmax(0, 1fr); }
-  .qf-side {
-    position: fixed; left: 0; top: var(--qf-top-h); bottom: 0; height: auto; width: min(280px, 85vw); z-index: 15;
-    transform: translateX(-100%); transition: transform 0.15s ease-out; box-shadow: var(--qf-shadow); background: var(--qf-surface);
-  }
-  .qf-side.qf-open { transform: none; }
-  .qf-scrim:not([hidden]) { display: block; position: fixed; inset: var(--qf-top-h) 0 0 0; z-index: 14; border: 0; border-radius: 0; background: rgba(0, 0, 0, 0.3); }
   .qf-content { padding: 16px; }
   .qf-brand-name { max-width: 10rem; }
 }
-@media print { .qf-top, .qf-side, .qf-scrim, .qf-crumbs { display: none !important; } .qf-body { display: block; } .qf-content { padding: 0; } }
+@media print { .qf-top, qs-sidenav, .qf-crumbs { display: none !important; } .qf-body { display: block; } .qf-content { padding: 0; } }
 
 /* The bar's side padding: 20px, and 12px on a phone, as in every qStored app */
 @media (max-width: 860px) { .qf-top { padding: 0 12px; } }
@@ -172,3 +153,65 @@ qs-frame .qf-panel .qf-item:hover { background: var(--qf-surface-2); }
 qs-frame .qf-panel .qf-item > span:last-child { min-width: 0; }
 qs-frame .qf-panel .qf-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 qs-frame .qf-me > summary { flex: none; }
+
+/*
+ * <qs-sidenav> (qs-sidenav.js): the panel down the left. Beside the content, under the top bar, scrolling on its own;
+ * on a phone, a drawer the bar's menu button opens. An app sizes it with --qs-side-w (and --qs-side-collapsed-w).
+ */
+qs-sidenav {
+  display: flex; flex-direction: column; box-sizing: border-box; width: var(--qs-side-w, 240px); min-width: 0; flex: none;
+  position: sticky; top: var(--qf-top-h); height: calc(var(--vh) - var(--qf-top-h)); overflow-y: auto; overscroll-behavior: contain;
+  padding: 12px 8px 32px;
+}
+qs-sidenav[hidden] { display: none; }
+qs-sidenav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* The nav list: groups of links, under headings */
+qs-sidenav .qs-nav-title { font-size: 0.75rem; font-weight: 600; color: var(--qf-subtle); padding: 16px 12px 5px; }
+qs-sidenav .qs-nav-title:first-child, qs-sidenav [data-side-head] + .qs-nav-title { padding-top: 4px; }
+qs-sidenav .qs-nav { list-style: none; margin: 0; padding: 0; }
+qs-sidenav .qs-nav a {
+  position: relative; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; box-sizing: border-box;
+  border-radius: var(--qf-radius-sm); color: var(--qf-muted); text-decoration: none; font-weight: 500;
+}
+qs-sidenav .qs-nav a > span:not(.qs-nav-count) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+qs-sidenav .qs-nav a:hover { background: var(--qf-surface-2); color: var(--qf-text); text-decoration: none; }
+qs-sidenav .qs-nav a[aria-current="page"] { background: var(--qf-accent-soft); color: var(--qf-accent); font-weight: 600; }
+qs-sidenav .qs-nav a:focus-visible { outline: 2px solid var(--qf-accent); outline-offset: -2px; }
+qs-sidenav .qs-nav a[hidden], qs-sidenav .qs-nav li:has(> a[hidden]) { display: none; }
+qs-sidenav .qs-nav-count {
+  min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; display: grid; place-items: center;
+  background: #ff3b30; color: #fff; font-size: 0.72rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* Folding it to a strip (collapsible): the button at its top, and nothing else while folded */
+qs-sidenav [data-side-head] { display: flex; align-items: flex-start; gap: 6px; }
+qs-sidenav .qs-side-toggle {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; min-height: 0; padding: 0; margin: 0;
+  border: 0; border-radius: var(--qf-radius-sm); background: transparent; color: var(--qf-muted); cursor: pointer;
+}
+qs-sidenav .qs-side-toggle:hover { background: var(--qf-surface-2); color: var(--qf-text); }
+qs-sidenav .qs-side-toggle:focus-visible { outline: 2px solid var(--qf-accent); outline-offset: 1px; }
+qs-sidenav .qs-side-toggle svg { width: 18px; height: 18px; transition: transform 0.15s; }
+qs-sidenav[collapsed] { width: var(--qs-side-collapsed-w, 48px); padding-inline: 8px; overflow: hidden; }
+qs-sidenav[collapsed] > :not([data-side-head]), qs-sidenav[collapsed] [data-side-head] > :not(.qs-side-toggle) { display: none !important; }
+qs-sidenav[collapsed] [data-side-head] { justify-content: center; }
+qs-sidenav[collapsed] .qs-side-toggle svg { transform: rotate(180deg); }
+
+@media (max-width: 860px) {
+  qs-sidenav:not([drawer="off"]) {
+    position: fixed; left: 0; top: var(--qf-top-h); bottom: 0; height: auto; width: min(280px, 85vw); z-index: 15;
+    transform: translateX(-100%); transition: transform 0.15s ease-out; visibility: hidden;
+    box-shadow: var(--qf-shadow); background: var(--qf-surface);
+  }
+  qs-sidenav:not([drawer="off"])[data-open] { transform: none; visibility: visible; transition: transform 0.15s ease-out, visibility 0s; }
+  qs-sidenav:not([drawer="off"]):not([data-open]) { transition: transform 0.15s ease-out, visibility 0s 0.15s; }
+  /* The shade over the page beside it: part of the panel, so a tap on it closes the drawer */
+  qs-sidenav:not([drawer="off"])[data-open]::after {
+    content: ""; position: fixed; top: var(--qf-top-h); bottom: 0; left: min(280px, 85vw); right: 0; background: rgba(0, 0, 0, 0.3);
+  }
+  qs-sidenav[collapsed]:not([drawer="off"]) { width: min(280px, 85vw); }
+  qs-sidenav[collapsed]:not([drawer="off"]) > :not([data-side-head]),
+  qs-sidenav[collapsed]:not([drawer="off"]) [data-side-head] > :not(.qs-side-toggle) { display: revert !important; }
+  qs-sidenav:not([drawer="off"]) .qs-side-toggle { display: none; }
+}
