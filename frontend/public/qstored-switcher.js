@@ -1,4 +1,4 @@
-/* qstored-shared 242bd71 · qstored-switcher.js · sha256:47d08c869d144b5e · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
+/* qstored-shared b209090 · qstored-switcher.js · sha256:5b06a27dcda2e529 · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
 /*
   The qStored app switcher, at the top left of every qStored site, in place of its own icon:
 
@@ -15,6 +15,10 @@
   are listed only while the element has the `sysadmin` attribute, which the site sets once it knows
   the signed-in account has that role: el.toggleAttribute('sysadmin', true). Listing it hides nothing:
   the API is what refuses non-sysadmins.
+
+  An app a group can keep someone out of (Quarters Master, for a leader given no access to it, or a Unit Council
+  member) is left out once the site gives the switcher the person's groups, as /me lists them, if none of those
+  groups lets them in: el.memberships = me.groups. With no groups, or before it's set, every app is listed.
 
   It draws into the page itself (no shadow DOM, no images from elsewhere, no inline styles), so it
   works under each site's strict Content-Security-Policy. Size it with --qs-switch-size (36px).
@@ -60,6 +64,11 @@
     { id: 'internal', name: 'Internal', tagline: 'Accounts and admin', url: 'https://internal.qstored.org/', sysadmin: true },
   ];
 
+  // Who a group lets into an app that's kept to some of its members ({ role, gearRole }, as /me's groups have them)
+  const ACCESS = {
+    gear: (g) => g.role === 'owner' || g.role === 'admin' || (g.role === 'leader' && g.gearRole !== 'none'),
+  };
+
   const CHEVRON =
     '<svg class="qs-switch-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const CHECK =
@@ -102,6 +111,24 @@
       if (this.menu) this.drawMenu();
     }
 
+    /** The person's groups (/me's groups): an app none of them lets them into isn't listed. */
+    set memberships(groups) {
+      this.groups = Array.isArray(groups) ? groups : null;
+      if (this.menu) this.drawMenu();
+    }
+
+    get memberships() {
+      return this.groups ?? null;
+    }
+
+    /** Whether to list an app: the current one always; one kept to some members, if a group of theirs lets them in. */
+    lists(app, current) {
+      if (app.id === current) return true;
+      if (app.sysadmin && !this.hasAttribute('sysadmin')) return false;
+      const can = ACCESS[app.id];
+      return !can || !this.groups?.length || this.groups.some(can);
+    }
+
     drawMenu() {
       const current = this.getAttribute('current');
       const item = (app) => `
@@ -110,10 +137,9 @@
           <span class="qs-switch-text"><span class="qs-switch-name">${escape(app.name)}</span><span class="qs-switch-tagline">${escape(app.tagline)}</span></span>
           ${app.id === current ? CHECK : ''}
         </a>`;
-      const sysadmin = this.hasAttribute('sysadmin');
       this.menu.innerHTML = `
         <div class="qs-switch-head" aria-hidden="true">qStored apps</div>
-        ${APPS.filter((app) => !app.sysadmin || sysadmin || app.id === current).map((app) => item(app)).join('')}`;
+        ${APPS.filter((app) => this.lists(app, current)).map((app) => item(app)).join('')}`;
       this.items = [...this.menu.querySelectorAll('.qs-switch-item')];
     }
 
