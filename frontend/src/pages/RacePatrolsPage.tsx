@@ -11,7 +11,7 @@ import type { RacePatrol, RacePatrolListResponse } from "../shared/types";
 import { confirmAction } from "../shared/confirm";
 
 /** e.g. "12 Nov" */
-const formatDay = (ms: number) => new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+const formatDay = (ms: number) => new Date(ms).toLocaleDateString("en-AU", { day: "numeric", month: "short" });
 
 /** When the Terrain patrols were last synced, if they all were at about the same time */
 function lastSynced(patrols: RacePatrol[]): string {

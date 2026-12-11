@@ -203,7 +203,7 @@ export function ResultsPage() {
                   <div key={heat.id} className="race-item">
                     <div className="race-meta">
                       <strong>Race {i + 1}</strong>
-                      <span className="muted">{new Date(heat.createdAt).toLocaleString()}</span>
+                      <span className="muted">{new Date(heat.createdAt).toLocaleString("en-AU")}</span>
                     </div>
                     {heat.placements.length === 0 ? (
                       <p className="muted">Not finished</p>
