@@ -163,7 +163,7 @@ button {
   color: var(--button-text);
   font-weight: 500;
   line-height: 1.25;
-  box-shadow: var(--ui-shadow-xs);
+  box-shadow: none;
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, filter 0.15s;
   -webkit-tap-highlight-color: transparent;
@@ -194,11 +194,11 @@ select {
   width: 100%;
   min-height: 44px;
   padding: 0.55rem 0.8rem;
-  border: 1px solid var(--input-border);
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background-color: transparent;
+  background-color: var(--ui-field-bg);
   color: var(--text);
-  box-shadow: var(--ui-shadow-xs);
+  box-shadow: none;
 }
 
 select {
