@@ -1,0 +1,79 @@
+/* qstored-shared 759d6ba · qs-loading.css · sha256:1b30f6dbf74c768e · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
+/*
+  <qs-loading> (qs-loading.js), and shadcn/ui's Skeleton as a class (.ui-skeleton) for an app's own shapes: what a
+  qStored page shows while its data is on its way. Rhea on Olive: bg-muted, rounded-xl, animate-pulse, from
+  shadcn-theme.css's tokens (linked first), with fallbacks for a page that has none.
+
+  This is no5tyle/qstored-shared's src/qs-loading.css; each app has a copy (scripts/sync.mjs): change it there.
+*/
+.ui-skeleton {
+  display: block;
+  background: var(--ui-muted, #f4f4f0);
+  border-radius: var(--ui-radius-sm, 14px);
+  animation: qs-skel-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes qs-skel-pulse { 50% { opacity: .5; } }
+
+qs-loading {
+  display: block;
+  /* Shown after a moment, so a page that loads quickly doesn't flicker */
+  animation: qs-loading-in .2s ease-out .15s both;
+}
+qs-loading[bare] { margin: 4px 0; }
+@keyframes qs-loading-in { from { opacity: 0; } }
+
+/* What a screen reader hears; not shown */
+.qs-loading-label {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* The page's title */
+.qs-skel-title { height: 28px; width: min(240px, 60%); margin: 4px 0 20px; border-radius: var(--ui-radius-md, 18px); }
+
+/* A card, as .card draws it: rounded, a hairline ring and a small shadow */
+.qs-skel-card {
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--ui-card, #fff);
+  border-radius: var(--ui-radius-xl, 24px);
+  box-shadow: 0 0 0 1px var(--ui-edge, rgba(12, 12, 9, .05)), var(--ui-shadow-sm, 0 1px 3px 0 rgba(0, 0, 0, .1));
+  padding: var(--ui-card-spacing, 20px);
+}
+.qs-skel-body { display: flex; flex-direction: column; gap: 12px; }
+.qs-skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+.qs-skel-line { height: 14px; }
+.qs-skel-small { height: 10px; }
+.qs-skel-heading { height: 18px; margin-bottom: 4px; }
+
+/* Table */
+.qs-skel-row { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 32px; gap: 16px; align-items: center; min-height: 20px; }
+.qs-skel-row + .qs-skel-row { padding-top: 14px; border-top: 1px solid var(--ui-border, #e8e8e3); }
+.qs-skel-head .ui-skeleton { height: 10px; }
+.qs-skel-cell { height: 14px; }
+.qs-skel-end { width: 24px; height: 24px; justify-self: end; }
+.qs-skel-head .qs-skel-end { visibility: hidden; }
+
+/* List */
+.qs-skel-item { display: flex; align-items: center; gap: 12px; }
+.qs-skel-avatar { width: 36px; height: 36px; flex: none; border-radius: 50%; }
+.qs-skel-stack { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+/* Form */
+.qs-skel-field { display: flex; flex-direction: column; gap: 8px; }
+.qs-skel-input { height: var(--ui-control, 32px); border-radius: var(--ui-radius-md, 18px); }
+.qs-skel-actions { display: flex; justify-content: flex-end; }
+.qs-skel-button { width: 96px; height: var(--ui-control, 32px); border-radius: var(--ui-radius-md, 18px); }
+
+.qs-w-30 { width: 30%; } .qs-w-40 { width: 40%; } .qs-w-55 { width: 55%; } .qs-w-60 { width: 60%; }
+.qs-w-70 { width: 70%; } .qs-w-75 { width: 75%; } .qs-w-80 { width: 80%; } .qs-w-90 { width: 90%; }
+
+@media screen and (max-width: 640px) {
+  .qs-skel-row { grid-template-columns: 2fr 1fr 24px; }
+  .qs-skel-row > :nth-child(3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton { animation: none; }
+  qs-loading { animation: none; }
+}

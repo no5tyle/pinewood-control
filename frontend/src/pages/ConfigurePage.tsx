@@ -142,7 +142,7 @@ export function ConfigurePage() {
     }
   };
 
-  if (!session || !event) return <main className="home-page"><AppHeader /><p>{error || "Loading setup..."}</p></main>;
+  if (!session || !event) return <main className="home-page"><AppHeader />{error ? <p>{error}</p> : <qs-loading layout="form" rows={4} label="Loading setup…" />}</main>;
 
   return (
     <main className="home-page">

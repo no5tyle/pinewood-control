@@ -22,7 +22,7 @@ export function RaceSetupsPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [setups, setSetups] = useState<RaceSetup[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Draft | null>(null);
   const [error, setError] = useState("");
 
@@ -71,12 +71,13 @@ export function RaceSetupsPage() {
             <button className="secondary-btn" onClick={() => navigate("/events")}>Back to events</button>
           </div>
         </div>
-        {loading ? <p className="muted">Loading setups…</p> : null}
+        {loading && setups.length > 0 ? <p className="muted">Loading setups…</p> : null}
         {error ? <p className="error">{error}</p> : null}
       </section>
 
       <section className="card">
         <h2>Your Setups</h2>
+        {setups.length === 0 && loading ? <qs-loading layout="list" rows={3} bare="" label="Loading setups…" /> : null}
         {setups.length === 0 && !loading ? (
           <p className="muted">No setups yet. Make one here, or save one at the last step of setting up an event.</p>
         ) : null}

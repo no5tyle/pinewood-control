@@ -60,6 +60,9 @@ export function EventsPage() {
   const [claimStatus, setClaimStatus] = useState<{ inProgress: boolean; remaining: number }>({ inProgress: false, remaining: 0 });
   const [loading, setLoading] = useState(false);
   const [guestLoading, setGuestLoading] = useState(false);
+  // Whether each list has been read once: until then its place shows the list's shape, not "No events"
+  const [loaded, setLoaded] = useState(false);
+  const [guestLoaded, setGuestLoaded] = useState(false);
   const [error, setError] = useState("");
 
   const loadEvents = useCallback(async () => {
@@ -81,6 +84,7 @@ export function EventsPage() {
       setError((e as Error).message);
     } finally {
       setLoading(false);
+      setLoaded(true);
     }
   }, [user]);
 
@@ -115,6 +119,7 @@ export function EventsPage() {
       setError((e as Error).message);
     } finally {
       setGuestLoading(false);
+      setGuestLoaded(true);
     }
   }, [user]);
 
@@ -256,7 +261,8 @@ export function EventsPage() {
 
           <section className="card">
             <h2>Local Guest Events</h2>
-            {guestEvents.length === 0 ? <p>No guest events found on this device.</p> : null}
+            {guestEvents.length === 0 && !guestLoaded ? <qs-loading layout="list" rows={2} bare="" label="Loading guest events…" /> : null}
+            {guestEvents.length === 0 && guestLoaded ? <p>No guest events found on this device.</p> : null}
             <div className="event-list">
               {guestEvents.map((event) => (
                 <div key={event.id} className="event-item card">
@@ -318,7 +324,8 @@ export function EventsPage() {
 
           <section className="card">
             <h2>Existing Events</h2>
-            {events.length === 0 ? <p>No events found yet.</p> : null}
+            {events.length === 0 && !loaded ? <qs-loading layout="list" rows={3} bare="" label="Loading events…" /> : null}
+            {events.length === 0 && loaded ? <p>No events found yet.</p> : null}
             <div className="event-list my-events-list">
               {events.map((event) => (
                 <div key={event.id} className="event-item card">

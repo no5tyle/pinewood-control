@@ -9,6 +9,10 @@ declare module "react" {
       "qs-frame": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
         class?: string; brand?: string; "brand-sub"?: string; "brand-href"?: string; version?: string; nav?: string;
       };
+      // The page's shape while its data loads, from public/qs-loading.js
+      "qs-loading": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
+        layout?: "page" | "table" | "list" | "cards" | "form" | "lines"; rows?: number; label?: string; bare?: "";
+      };
     }
   }
 }

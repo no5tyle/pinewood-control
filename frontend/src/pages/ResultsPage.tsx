@@ -66,7 +66,7 @@ export function ResultsPage() {
     if (isAuthRequiredError(error)) return <AuthRequiredPage message={error} />;
     return <main className="home-page"><p className="error">{error}</p></main>;
   }
-  if (!results) return <main className="home-page"><p>Loading results...</p></main>;
+  if (!results) return <main className="home-page"><AppHeader /><qs-loading layout="page" label="Loading results…" /></main>;
 
   return (
     <main className="home-page">

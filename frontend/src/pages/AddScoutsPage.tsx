@@ -19,7 +19,7 @@ export function AddScoutsPage() {
   const [weight, setWeight] = useState("");
   const [error, setError] = useState("");
   const [patrols, setPatrols] = useState<RacePatrol[]>([]);
-  const [patrolLoading, setPatrolLoading] = useState(false);
+  const [patrolLoading, setPatrolLoading] = useState(true);
   const [patrolError, setPatrolError] = useState("");
   const [selectedPatrolIds, setSelectedPatrolIds] = useState<string[]>([]);
   const [importingPatrols, setImportingPatrols] = useState(false);
@@ -129,7 +129,7 @@ export function AddScoutsPage() {
     if (isAuthRequiredError(eventError)) return <AuthRequiredPage message={eventError} />;
     return <main className="home-page"><AppHeader /><p className="error">{eventError}</p></main>;
   }
-  if (!event) return <main className="home-page"><AppHeader /><p>Loading racers...</p></main>;
+  if (!event) return <main className="home-page"><AppHeader /><qs-loading layout="form" rows={3} label="Loading racers…" /></main>;
 
   return (
     <main className="home-page">
@@ -152,7 +152,8 @@ export function AddScoutsPage() {
           <p className="muted">
             Select one or more patrols to add all racers at once. The next block of car numbers is reserved, then randomly assigned within that block.
           </p>
-          {patrolLoading ? <p className="muted">Loading patrols…</p> : null}
+          {patrolLoading && patrols.length > 0 ? <p className="muted">Loading patrols…</p> : null}
+          {patrolLoading && patrols.length === 0 ? <qs-loading layout="lines" rows={3} bare="" label="Loading patrols…" /> : null}
           {patrolError ? <p className="error">{patrolError}</p> : null}
           {!patrolLoading && patrols.length === 0 ? <p className="muted">No patrols yet.</p> : null}
           {patrols.length > 0 ? (
