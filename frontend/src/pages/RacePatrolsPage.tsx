@@ -30,7 +30,7 @@ export function RacePatrolsPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [patrols, setPatrols] = useState<RacePatrol[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -213,12 +213,13 @@ export function RacePatrolsPage() {
           <button type="button" className="text-btn" onClick={downloadTemplate}>Download a template</button>
         </p>
         {notice ? <p className="banner success-banner" role="status">{notice}</p> : null}
-        {loading ? <p className="muted">Loading patrols…</p> : null}
+        {loading && patrols.length > 0 ? <p className="muted">Loading patrols…</p> : null}
         {error && !editorOpen ? <p className="error">{error}</p> : null}
       </section>
 
       <section className="card">
         <h2>Your Patrols</h2>
+        {patrols.length === 0 && loading ? <qs-loading layout="list" rows={3} bare="" label="Loading patrols…" /> : null}
         {patrols.length === 0 && !loading ? <p className="muted">No patrols yet. Make one, or import your unit above.</p> : null}
         <div className="patrol-list">
           {patrols.map((p) => (

@@ -330,7 +330,7 @@ export function RaceControlPage() {
     if (isAuthRequiredError(error)) return <AuthRequiredPage message={error} />;
     return <main className="home-page"><AppHeader /><p className="error">{error}</p></main>;
   }
-  if (!event) return <main className="home-page"><AppHeader /><p>Loading race control...</p></main>;
+  if (!event) return <main className="operator-page"><AppHeader /><qs-loading layout="cards" label="Loading race control…" /></main>;
 
   return (
     <main className="operator-page">

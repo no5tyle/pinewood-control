@@ -216,7 +216,7 @@ export function KioskPage() {
     if (isAuthRequiredError(message)) return <AuthRequiredPage message={message} />;
     return <main className="kiosk-page"><p className="error">{message}</p></main>;
   }
-  if (!event && eventId !== "new") return <main className="kiosk-page"><p>Loading kiosk...</p></main>;
+  if (!event && eventId !== "new") return <main className="kiosk-page"><qs-loading layout="cards" label="Loading kiosk…" /></main>;
 
   return (
     <main className="kiosk-page" data-kiosk-theme={kioskTheme}>
