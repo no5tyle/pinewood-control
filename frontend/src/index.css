@@ -5,11 +5,11 @@
 :root { --vh: 100vh; --dvh: 100dvh; }
 
 /*
-  Pinewood Control's styles. The look it shares with no5tyle's other apps (Apple's system colours
-  light and dark, the tint, rounding, the see-through bar, Liquid Glass and the font) comes from
-  https://no5tyle.github.io/shared/no5tyle.css, linked in index.html before this file. Here: the
-  names this app's pages use, mapped onto the shared ones, then the frame and pages. The kiosk keeps
-  its own big-screen themes further down.
+  Pinewood Control's styles. The look it shares with qStored's other apps is shadcn/ui's
+  (https://ui.shadcn.com), as in the Program Builder: base.css has no5tyle's names, and shadcn.css
+  (the Program Builder's file, word for word) points them at shadcn's neutral theme, light and dark,
+  and brings the Inter font. Both come before this file. Here: the names this app's pages use, mapped
+  onto the shared ones, then the frame and pages. The kiosk keeps its own big-screen themes further down.
 */
 :root {
   --card: var(--surface);
@@ -148,44 +148,44 @@ textarea {
   font: inherit;
 }
 
-/* Buttons are capsules: the tint for the main action, a grey fill for the others */
+/* Buttons are shadcn's: the main action is its default (primary) button, .secondary-btn its outline,
+   .danger-btn a red outline. Rounded corners, not capsules; 44px tall, for fingers at the track. */
 button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
   min-height: 44px;
-  padding: 0.5rem 1.15rem;
-  border: 0;
-  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-md);
   background: var(--button-bg);
   color: var(--button-text);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
+  box-shadow: none;
   cursor: pointer;
-  transition: background-color 0.15s, filter 0.15s, transform 0.1s;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, filter 0.15s;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* shadcn's hover, bg-primary/90; the other kinds of button set filter: none and their own hover */
 button:hover:not(:disabled) {
-  filter: brightness(1.06);
-}
-
-button:active:not(:disabled) {
-  transform: scale(0.98);
+  filter: opacity(0.9);
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--ui-ring);
+  box-shadow: var(--ui-focus);
 }
 
+/* shadcn's disabled: the same button, at half strength */
 button:disabled {
-  background: var(--button-disabled);
-  color: var(--faint);
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -194,30 +194,40 @@ select {
   width: 100%;
   min-height: 44px;
   padding: 0.55rem 0.8rem;
-  border: 1px solid var(--input-border);
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: var(--surface);
+  background-color: var(--ui-field-bg);
   color: var(--text);
+  box-shadow: none;
+}
+
+select {
+  padding-right: 2rem;
 }
 
 input:focus,
 select:focus {
-  border-color: var(--tint);
+  border-color: var(--ui-ring);
   outline: none;
-  box-shadow: 0 0 0 3px var(--focus-ring);
+  box-shadow: var(--ui-focus);
 }
 
 input::placeholder {
-  color: var(--faint);
+  color: var(--muted);
 }
 
+/* shadcn's Checkbox (shadcn.css), a little bigger for fingers */
 input[type="checkbox"] {
   width: 1.25rem;
   min-height: 0;
   height: 1.25rem;
   padding: 0;
-  border-radius: 0.3rem;
-  accent-color: var(--tint);
+  border-radius: 4px;
+}
+
+input[type="checkbox"]::before {
+  width: 0.85rem;
+  height: 0.85rem;
 }
 
 /* Racers on the operator's buttons: lane, car number, name and group */
@@ -430,13 +440,14 @@ input[type="checkbox"] {
   gap: 0.5rem;
   min-height: 2.5rem;
   padding: 0 0.9rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   background: transparent;
   color: var(--text);
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: none;
 }
 
 .nav-link svg {
@@ -470,7 +481,7 @@ input[type="checkbox"] {
   align-items: center;
   min-height: 2.5rem;
   padding: 0 1.1rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   background: var(--tint);
   color: var(--primary-text);
   font-size: 0.9375rem;
@@ -492,6 +503,7 @@ input[type="checkbox"] {
   background: transparent;
   color: var(--text);
   font-weight: 500;
+  box-shadow: none;
 }
 
 .menu-btn:hover:not(:disabled),
@@ -788,10 +800,11 @@ input[type="checkbox"] {
 .card {
   display: grid;
   gap: 0.75rem;
-  padding: 1rem 1.15rem;
-  border: 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--card);
+  box-shadow: var(--ui-shadow-sm);
 }
 
 .auth-required-page {
@@ -1088,9 +1101,7 @@ label {
 .quickstart-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.35);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.5);
   display: grid;
   place-items: center;
   padding: 1rem;
@@ -1123,9 +1134,7 @@ label {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.35);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.5);
   display: grid;
   place-items: center;
   padding: 1rem;
@@ -1225,7 +1234,7 @@ label {
   display: flex;
   gap: 2px;
   padding: 2px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-lg);
   background: var(--fill);
 }
 
@@ -1233,7 +1242,7 @@ label {
   flex: 1;
   text-align: center;
   padding: 0.45rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   font-weight: 500;
   font-size: 0.875rem;
   color: var(--muted);
@@ -1242,8 +1251,8 @@ label {
 .wizard-step.active {
   background: var(--surface);
   color: var(--text);
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  font-weight: 500;
+  box-shadow: var(--ui-shadow-sm);
 }
 
 .wizard-step.completed {
@@ -1315,6 +1324,7 @@ label {
 }
 
 .unit-toggle .secondary-btn.active {
+  border-color: var(--tint);
   background: var(--tint);
   color: var(--primary-text);
 }
@@ -1695,19 +1705,25 @@ label {
 }
 
 .secondary-btn {
-  background: var(--fill);
-  color: var(--tint);
+  border-color: var(--ui-border);
+  background: var(--ui-background);
+  color: var(--ui-foreground);
+}
+
+.secondary-btn:hover:not(:disabled) {
+  filter: none;
+  background: var(--ui-accent);
 }
 
 .danger-btn {
-  background: var(--alert-danger-bg);
-  color: var(--danger);
+  border-color: var(--ui-destructive-border);
+  background: var(--ui-background);
+  color: var(--ui-destructive);
 }
 
-.danger-btn:hover {
+.danger-btn:hover:not(:disabled) {
   filter: none;
-  background: var(--alert-danger-bg);
-  box-shadow: inset 0 0 0 1.5px var(--danger);
+  background: var(--ui-destructive-soft);
 }
 
 .icon-btn {
@@ -1715,7 +1731,7 @@ label {
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--ui-radius-md);
   display: grid;
   place-items: center;
   line-height: 1;
@@ -1745,7 +1761,7 @@ label {
   align-items: center;
   gap: 0.4rem;
   background: var(--surface);
-  border-radius: 999px;
+  border-radius: var(--ui-radius-lg);
   padding: 0.25rem 0.25rem 0.25rem 0.9rem;
   flex: 1;
   min-width: 260px;
@@ -1847,7 +1863,7 @@ label {
 
 .status-badge {
   padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -1961,7 +1977,7 @@ label {
   font-weight: 600;
   color: var(--text-2);
   background: var(--fill);
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   padding: 0.3rem 0.8rem;
 }
 
@@ -2013,7 +2029,7 @@ label {
   min-width: 3rem;
   text-align: center;
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   background: var(--fill);
   font-weight: 700;
 }
@@ -2061,6 +2077,7 @@ label {
   text-decoration: underline;
   cursor: pointer;
   font-weight: 600;
+  box-shadow: none;
 }
 
 
@@ -2084,9 +2101,10 @@ label {
 
 }
 
-/* Inner cards (an event inside the events list) sit on the card's own grey */
+/* Inner cards (an event inside the events list) sit on a muted fill, with no shadow of their own */
 .card .card {
   background: var(--surface-2);
+  box-shadow: none;
 }
 
 .card .card .guest-access-inline {
@@ -2264,7 +2282,7 @@ label {
   display: flex;
   gap: 2px;
   padding: 2px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-lg);
   background: var(--fill);
 }
 
@@ -2276,12 +2294,13 @@ label {
   color: var(--text);
   font-weight: 500;
   font-size: 0.875rem;
+  box-shadow: none;
 }
 
 .segmented button.on {
   background: var(--surface);
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  font-weight: 500;
+  box-shadow: var(--ui-shadow-sm);
 }
 
 .segmented button:hover:not(:disabled) {
@@ -2387,7 +2406,7 @@ label.check {
   align-items: center;
   min-height: 3rem;
   padding: 0 1.4rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   background: var(--fill);
   color: var(--tint);
   font-weight: 600;
@@ -2503,7 +2522,7 @@ label.check {
   display: inline-block;
   margin-left: 0.5rem;
   padding: 0.1rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   background: var(--fill);
   color: var(--text-2);
   font-size: 0.75rem;
@@ -2637,7 +2656,7 @@ button.danger-solid {
   font-size: 0.85rem;
   color: var(--muted);
   padding: 0.25rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-md);
   background: var(--fill);
 }
 .timer-dot {

@@ -1,0 +1,131 @@
+/* qstored-shared 9a4b099 · shadcn-theme.css · sha256:4d09a7f03a488f67 · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
+/*
+  shadcn/ui's theme (https://ui.shadcn.com/create), as every qStored app shares it: the Rhea style ("a more compact
+  Luma": rounded, soft, tight) on the Olive base colour, light and dark, as --ui-* tokens.
+
+  The colours are the hex values of shadcn's Olive ones (oklch(), on Tailwind's olive scale), with no oklch() or
+  color-mix(): the Program Builder's PDF renderer (html2canvas) can't read those, and nor can older iPads. To try
+  another base colour, change these values; to change only the main colour, set --ui-primary and --ui-ring (and
+  their dark values) in an app's own stylesheet, as the internal site does.
+
+  Every app links this first. The apps written as plain HTML (and Pinewood Control) then link shadcn.css, which
+  points no5tyle's and the frame's names at these tokens and has the components; Quarters Master has its
+  components in its own app.css.
+
+  The prefix is because no5tyle.css already uses some of the same names for other things (--muted is a text colour
+  there, a background in shadcn).
+*/
+:root {
+  /* shadcn's theme: Olive (Tailwind's olive scale) */
+  --ui-radius: 0.625rem;
+  --ui-background: #ffffff;
+  --ui-foreground: #0c0c09;
+  --ui-card: #ffffff;
+  --ui-card-foreground: #0c0c09;
+  --ui-popover: #ffffff;
+  --ui-popover-foreground: #0c0c09;
+  --ui-primary: #1d1d16;
+  --ui-primary-foreground: #fbfbf9;
+  --ui-secondary: #f4f4f0;
+  --ui-secondary-foreground: #1d1d16;
+  --ui-muted: #f4f4f0;
+  --ui-muted-foreground: #7c7c67;
+  --ui-accent: #f4f4f0;
+  --ui-accent-foreground: #1d1d16;
+  --ui-destructive: #e7000b;
+  --ui-border: #e8e8e3;
+  --ui-input: #e8e8e3;
+  --ui-ring: #abab9c;
+  --ui-sidebar: #fbfbf9;
+  --ui-sidebar-accent: #f4f4f0;
+  --ui-sidebar-border: #e8e8e3;
+  /* What Rhea's Tailwind classes work out to: bg-primary/80, bg-input/50, ring-ring/30, ring-foreground/5 and the like */
+  --ui-primary-hover: #4a4a45;
+  --ui-secondary-hover: #e8e8e4;
+  --ui-secondary-strong: #e8e8e3;
+  --ui-ring-50: rgba(171, 171, 156, 0.3);
+  --ui-destructive-soft: rgba(231, 0, 11, 0.1);
+  --ui-destructive-soft-hover: rgba(231, 0, 11, 0.2);
+  --ui-destructive-border: rgba(231, 0, 11, 0.35);
+  --ui-field-bg: rgba(232, 232, 227, 0.5);
+  --ui-field-hover: rgba(232, 232, 227, 0.75);
+  --ui-check-bg: rgba(232, 232, 227, 0.9);
+  --ui-edge: rgba(12, 12, 9, 0.05);
+  --ui-stripe: #fbfbf9;
+  --ui-text-2: #2b2b22;
+  --ui-faint: #abab9c;
+  --ui-bar: rgba(255, 255, 255, 0.95);
+  /* Badges for good and needs-a-look (Tailwind's green and amber) */
+  --ui-ok-bg: rgba(0, 166, 62, 0.1); --ui-ok-text: #016630; --ui-ok-border: rgba(0, 166, 62, 0.25);
+  --ui-warn-bg: rgba(254, 154, 0, 0.14); --ui-warn-text: #7b3306; --ui-warn-border: rgba(254, 154, 0, 0.35);
+
+  /*
+    Rhea's rounding, from --ui-radius, by what each name is used for in qStored's apps:
+    sm: menu and list items (Rhea's rounded-xl); md: buttons, fields, badges, tabs, menus (rounded-2xl);
+    lg: popovers (rounded-3xl); xl: cards and dialogs (rounded-[min(var(--radius-4xl),24px)]).
+  */
+  --ui-radius-sm: calc(var(--ui-radius) * 1.4);
+  --ui-radius-md: calc(var(--ui-radius) * 1.8);
+  --ui-radius-lg: calc(var(--ui-radius) * 2.2);
+  --ui-radius-xl: min(calc(var(--ui-radius) * 2.6), 24px);
+
+  /* Tailwind's shadows, as shadcn uses them */
+  --ui-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ui-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --ui-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --ui-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --ui-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* The focus ring: focus-visible:ring-3 ring-ring/30 border-ring */
+  --ui-focus: 0 0 0 3px var(--ui-ring-50);
+
+  /* Rhea's sizes: controls h-8, small ones h-7, menu items min-h-7, cards' spacing 5 */
+  --ui-control: 32px;
+  --ui-control-sm: 28px;
+  --ui-card-spacing: 20px;
+
+  --ui-font: 'Inter', -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ui-background: #0c0c09;
+    --ui-foreground: #fbfbf9;
+    --ui-card: #1d1d16;
+    --ui-card-foreground: #fbfbf9;
+    --ui-popover: #1d1d16;
+    --ui-popover-foreground: #fbfbf9;
+    --ui-primary: #e8e8e3;
+    --ui-primary-foreground: #1d1d16;
+    --ui-secondary: #2b2b22;
+    --ui-secondary-foreground: #fbfbf9;
+    --ui-muted: #2b2b22;
+    --ui-muted-foreground: #abab9c;
+    --ui-accent: #2b2b22;
+    --ui-accent-foreground: #fbfbf9;
+    --ui-destructive: #ff6467;
+    --ui-border: rgba(255, 255, 255, 0.1);
+    --ui-input: rgba(255, 255, 255, 0.15);
+    --ui-ring: #7c7c67;
+    --ui-sidebar: #1d1d16;
+    --ui-sidebar-accent: #2b2b22;
+    --ui-sidebar-border: rgba(255, 255, 255, 0.1);
+    --ui-primary-hover: #bcbcb7;
+    --ui-secondary-hover: #35352d;
+    --ui-secondary-strong: #474739;
+    --ui-ring-50: rgba(124, 124, 103, 0.3);
+    --ui-destructive-soft: rgba(255, 100, 103, 0.2);
+    --ui-destructive-soft-hover: rgba(255, 100, 103, 0.3);
+    --ui-destructive-border: rgba(255, 100, 103, 0.4);
+    --ui-field-bg: rgba(255, 255, 255, 0.075);
+    --ui-field-hover: rgba(255, 255, 255, 0.1);
+    --ui-check-bg: rgba(255, 255, 255, 0.135);
+    --ui-edge: rgba(251, 251, 249, 0.1);
+    --ui-stripe: rgba(255, 255, 255, 0.04);
+    --ui-text-2: #e8e8e3;
+    --ui-faint: #5b5b4b;
+    --ui-bar: rgba(12, 12, 9, 0.95);
+    --ui-ok-bg: rgba(5, 223, 114, 0.1); --ui-ok-text: #7bf1a8; --ui-ok-border: rgba(5, 223, 114, 0.25);
+    --ui-warn-bg: rgba(255, 185, 0, 0.12); --ui-warn-text: #ffd230; --ui-warn-border: rgba(255, 185, 0, 0.3);
+  }
+}
