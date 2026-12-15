@@ -1,4 +1,4 @@
-/* qstored-shared 9a4b099 · shadcn.css · sha256:f0156e79a8e17352 · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
+/* qstored-shared 98697e5 · shadcn.css · sha256:7bcb896ce2460b82 · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
 /*
   qStored's look on shadcn/ui (https://ui.shadcn.com/docs/components), for the apps written as plain HTML (the
   Program Builder; the account, group and internal sites) and Pinewood Control.
@@ -206,10 +206,10 @@ input[type=checkbox]:disabled { opacity: .5; cursor: not-allowed; }
   background: var(--ui-popover); color: var(--ui-popover-foreground);
   border: 0; border-radius: var(--ui-radius-lg);
   box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-shadow-lg);
-  animation: ui-pop-in .1s ease-out;
+  animation: ui-pop-in .12s ease-out;
 }
 .popover.menu { border-radius: var(--ui-radius-md); }
-@keyframes ui-pop-in { from { opacity: 0; transform: scale(.95); } }
+@keyframes ui-pop-in { from { opacity: 0; } } /* a fade only: a scale would change where an open menu measures, mid-animation */
 @media (prefers-reduced-motion: reduce) { .popover { animation: none; } }
 .menu button:not(.swatch) {
   display: flex; align-items: center; gap: 8px; min-height: var(--ui-control-sm);
@@ -229,13 +229,13 @@ input[type=checkbox]:disabled { opacity: .5; cursor: not-allowed; }
 /* ---------------------------------------------------------------- Dialog */
 /* Rhea: overlay bg-black/30; content rounded-[min(var(--radius-4xl),24px)] bg-popover p-6 gap-6 shadow-xl ring-1
    ring-foreground/5; title text-base font-medium; description text-sm muted; footer gap-2 */
-.modal-backdrop { background: rgb(0 0 0 / .3); animation: ui-fade-in .1s ease-out; }
+.modal-backdrop { background: rgb(0 0 0 / .3); animation: ui-fade-in .15s ease-out; }
 .modal {
   background: var(--ui-popover); color: var(--ui-popover-foreground);
   border: 0; border-radius: var(--ui-radius-xl);
   box-shadow: 0 0 0 1px var(--ui-edge), var(--ui-shadow-xl);
   padding: 24px;
-  animation: ui-pop-in .1s ease-out;
+  animation: ui-pop-in .15s ease-out;
 }
 .modal h2 { margin: 0 0 6px; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: 0; }
 .modal-body { color: var(--ui-muted-foreground); font-size: 14px; }
