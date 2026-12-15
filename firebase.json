@@ -17,7 +17,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://*.run.app wss://*.run.app https://pinewood-api.qstored.org wss://pinewood-api.qstored.org https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cognito-idp.ap-southeast-2.amazonaws.com https://*.terrain.scouts.com.au; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+            "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://*.run.app wss://*.run.app https://pinewood-api.qstored.org wss://pinewood-api.qstored.org https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cognito-idp.ap-southeast-2.amazonaws.com https://*.terrain.scouts.com.au; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
           },
           {
             "key": "X-Frame-Options",

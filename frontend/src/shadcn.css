@@ -1,0 +1,391 @@
+/*
+  qStored's look on shadcn/ui (https://ui.shadcn.com/docs/components): the pilot, in the Program Builder first.
+
+  shadcn/ui is React and Tailwind; qStored's apps are plain HTML. So this file is shadcn's design system written
+  as plain CSS: its theme tokens (the "neutral" base colour, light and dark), and its components' recipes
+  (Button, Input, Select, Checkbox, Card, Popover, Dropdown Menu, Dialog, Badge, Sonner, Sidebar) on the class
+  names qStored's apps already use (.btn, .btn-primary, .card, .popover, .menu, .modal, .toast, .chip, …).
+
+  Nothing in it is the Program Builder's own, so it can move to no5tyle/qstored-shared and be synced into the
+  other apps once it's agreed. Link it after no5tyle.css and the shared frame and switcher styles, and before
+  the app's own stylesheet.
+
+  The tokens are shadcn's names with a --ui- prefix, because no5tyle.css already uses some of the same names
+  for other things (--muted is a text colour there, a background in shadcn). no5tyle's names are then pointed
+  at them, so every rule that uses no5tyle's names takes the new look without being changed.
+
+  The colours are shadcn's neutral theme, written as the hex values of its oklch() ones (Tailwind's neutral
+  scale), with no oklch() or color-mix(): the PDF's renderer (html2canvas) can't read those, and nor can
+  older iPads. To try another shadcn theme, change --ui-primary and --ui-ring (and their dark values).
+*/
+:root {
+  /* shadcn's theme: neutral (v4) */
+  --ui-radius: 0.625rem;
+  --ui-background: #ffffff;
+  --ui-foreground: #0a0a0a;
+  --ui-card: #ffffff;
+  --ui-card-foreground: #0a0a0a;
+  --ui-popover: #ffffff;
+  --ui-popover-foreground: #0a0a0a;
+  --ui-primary: #171717;
+  --ui-primary-foreground: #fafafa;
+  --ui-secondary: #f5f5f5;
+  --ui-secondary-foreground: #171717;
+  --ui-muted: #f5f5f5;
+  --ui-muted-foreground: #737373;
+  --ui-accent: #f5f5f5;
+  --ui-accent-foreground: #171717;
+  --ui-destructive: #e7000b;
+  --ui-border: #e5e5e5;
+  --ui-input: #e5e5e5;
+  --ui-ring: #a3a3a3;
+  --ui-sidebar: #fafafa;
+  --ui-sidebar-accent: #f5f5f5;
+  --ui-sidebar-border: #e5e5e5;
+  /* What Tailwind writes as bg-primary/90, ring-ring/50 and the like, worked out */
+  --ui-primary-hover: #2e2e2e;
+  --ui-secondary-hover: #ececec;
+  --ui-secondary-strong: #e5e5e5;
+  --ui-ring-50: rgba(163, 163, 163, 0.5);
+  --ui-destructive-soft: rgba(231, 0, 11, 0.1);
+  --ui-destructive-border: rgba(231, 0, 11, 0.35);
+  --ui-field-bg: transparent;
+  --ui-field-hover: #f5f5f5;
+  --ui-stripe: #fafafa;
+  --ui-text-2: #262626;
+  --ui-faint: #a3a3a3;
+  --ui-bar: rgba(255, 255, 255, 0.95);
+  /* Badges for good and needs-a-look (Tailwind's green and amber) */
+  --ui-ok-bg: rgba(0, 166, 62, 0.1); --ui-ok-text: #016630; --ui-ok-border: rgba(0, 166, 62, 0.25);
+  --ui-warn-bg: rgba(254, 154, 0, 0.14); --ui-warn-text: #7b3306; --ui-warn-border: rgba(254, 154, 0, 0.35);
+
+  /* Tailwind's radius scale, from --ui-radius */
+  --ui-radius-sm: calc(var(--ui-radius) - 4px);
+  --ui-radius-md: calc(var(--ui-radius) - 2px);
+  --ui-radius-lg: var(--ui-radius);
+  --ui-radius-xl: calc(var(--ui-radius) + 4px);
+
+  /* Tailwind's shadows, as shadcn uses them */
+  --ui-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ui-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --ui-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --ui-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  /* The focus ring: focus-visible:ring-[3px] ring-ring/50 border-ring */
+  --ui-focus: 0 0 0 3px var(--ui-ring-50);
+
+  --ui-font: 'Inter', -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ui-background: #0a0a0a;
+    --ui-foreground: #fafafa;
+    --ui-card: #171717;
+    --ui-card-foreground: #fafafa;
+    --ui-popover: #171717;
+    --ui-popover-foreground: #fafafa;
+    --ui-primary: #e5e5e5;
+    --ui-primary-foreground: #171717;
+    --ui-secondary: #262626;
+    --ui-secondary-foreground: #fafafa;
+    --ui-muted: #262626;
+    --ui-muted-foreground: #a3a3a3;
+    --ui-accent: #262626;
+    --ui-accent-foreground: #fafafa;
+    --ui-destructive: #ff6467;
+    --ui-border: rgba(255, 255, 255, 0.1);
+    --ui-input: rgba(255, 255, 255, 0.15);
+    --ui-ring: #737373;
+    --ui-sidebar: #171717;
+    --ui-sidebar-accent: #262626;
+    --ui-sidebar-border: rgba(255, 255, 255, 0.1);
+    --ui-primary-hover: #d4d4d4;
+    --ui-secondary-hover: #303030;
+    --ui-secondary-strong: #404040;
+    --ui-ring-50: rgba(115, 115, 115, 0.5);
+    --ui-destructive-soft: rgba(255, 100, 103, 0.12);
+    --ui-destructive-border: rgba(255, 100, 103, 0.4);
+    --ui-field-bg: rgba(255, 255, 255, 0.045);
+    --ui-field-hover: rgba(255, 255, 255, 0.075);
+    --ui-stripe: rgba(255, 255, 255, 0.04);
+    --ui-text-2: #e5e5e5;
+    --ui-faint: #525252;
+    --ui-bar: rgba(10, 10, 10, 0.95);
+    --ui-ok-bg: rgba(5, 223, 114, 0.1); --ui-ok-text: #7bf1a8; --ui-ok-border: rgba(5, 223, 114, 0.25);
+    --ui-warn-bg: rgba(255, 185, 0, 0.12); --ui-warn-text: #ffd230; --ui-warn-border: rgba(255, 185, 0, 0.3);
+  }
+}
+
+/* no5tyle's names (no5tyle.css), and the shared frame's (qstored-frame.css), pointed at shadcn's */
+:root {
+  --bg: var(--ui-background);
+  --surface: var(--ui-card);
+  --surface-2: var(--ui-muted);
+  --surface-3: var(--ui-secondary-strong);
+  --fill: var(--ui-secondary);
+  --fill-strong: var(--ui-secondary-strong);
+  --hover: var(--ui-accent);
+  --stripe: var(--ui-stripe);
+  --border: var(--ui-border);
+  --border-soft: var(--ui-border);
+  --input-border: var(--ui-input);
+
+  --text: var(--ui-foreground);
+  --text-2: var(--ui-text-2);
+  --muted: var(--ui-muted-foreground);
+  --faint: var(--ui-faint);
+
+  --tint: var(--ui-primary);
+  --primary: var(--ui-primary);
+  --primary-hover: var(--ui-primary-hover);
+  --primary-text: var(--ui-primary-foreground);
+  --link: var(--ui-primary);
+  --brand-text: var(--ui-primary);
+  --tint-fill: var(--ui-accent);
+  --tint-fill-strong: var(--ui-secondary-strong);
+  --focus-ring: var(--ui-ring-50);
+
+  --danger: var(--ui-destructive);
+  --alert-danger-bg: var(--ui-destructive-soft);
+
+  --shadow: var(--ui-shadow-md);
+  --radius: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-xl);
+
+  --bar-bg: var(--ui-bar);
+  --bar-filter: blur(8px);
+
+  /* Bars that float over the content are solid here, with a border and a shadow, not glass */
+  --glass-bg: var(--ui-background);
+  --glass-sheen: linear-gradient(transparent, transparent);
+  --glass-shadow: 0 0 0 1px var(--ui-border), var(--ui-shadow-lg);
+  --glass-filter: none;
+  --glass-text: var(--ui-foreground);
+  --glass-active-bg: var(--ui-accent);
+  --glass-active-text: var(--ui-foreground);
+
+  --toast-bg: var(--ui-popover);
+  --font: var(--ui-font);
+
+  --qf-bg: var(--ui-background);
+  --qf-surface: var(--ui-popover);
+  --qf-surface-2: var(--ui-accent);
+  --qf-text: var(--ui-foreground);
+  --qf-muted: var(--ui-muted-foreground);
+  --qf-subtle: var(--ui-muted-foreground);
+  --qf-border: var(--ui-border);
+  --qf-accent: var(--ui-primary);
+  --qf-accent-soft: var(--ui-accent);
+  --qf-radius: var(--ui-radius-md);
+  --qf-radius-sm: var(--ui-radius-sm);
+  --qf-shadow: 0 0 0 1px var(--ui-border), var(--ui-shadow-md);
+}
+
+/* ---------------------------------------------------------------- Button */
+/* inline-flex items-center gap-2 rounded-md text-sm font-medium h-9 px-4; svg size-4 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 16px;
+  border: 1px solid transparent; border-radius: var(--ui-radius-md);
+  background: transparent; color: var(--ui-foreground);
+  font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1;
+  cursor: pointer; white-space: nowrap; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn:focus-visible { outline: none; border-color: var(--ui-ring); box-shadow: var(--ui-focus); }
+.btn:disabled { opacity: .5; cursor: default; pointer-events: none; }
+/* variant: default */
+.btn-primary { background: var(--ui-primary); color: var(--ui-primary-foreground); box-shadow: var(--ui-shadow-xs); }
+.btn-primary:hover:not(:disabled) { background: var(--ui-primary-hover); }
+/* variant: outline */
+.btn-outline { background: var(--ui-background); border-color: var(--ui-border); color: var(--ui-foreground); box-shadow: var(--ui-shadow-xs); }
+.btn-outline:hover:not(:disabled) { background: var(--ui-accent); color: var(--ui-accent-foreground); }
+@media screen and (prefers-color-scheme: dark) {
+  .btn-outline { background: var(--ui-field-bg); border-color: var(--ui-input); }
+  .btn-outline:hover:not(:disabled) { background: var(--ui-field-hover); }
+}
+/* variant: secondary (qStored's "tonal") */
+.btn-tonal { background: var(--ui-secondary); color: var(--ui-secondary-foreground); box-shadow: var(--ui-shadow-xs); }
+.btn-tonal:hover:not(:disabled) { background: var(--ui-secondary-hover); }
+/* variant: ghost */
+.btn-ghost { color: var(--ui-foreground); }
+.btn-ghost:hover:not(:disabled) { background: var(--ui-accent); color: var(--ui-accent-foreground); }
+/* variant: link-ish text button */
+.btn-text { color: var(--ui-foreground); padding: 0 10px; }
+.btn-text:hover:not(:disabled) { background: var(--ui-accent); }
+/* variant: destructive */
+.btn-danger { background: var(--ui-destructive); color: #fff; box-shadow: var(--ui-shadow-xs); }
+.btn-danger:hover:not(:disabled) { opacity: .9; }
+.btn.danger, .btn-text.danger { color: var(--ui-destructive); }
+.btn-outline.danger { border-color: var(--ui-destructive-border); }
+.btn-outline.danger:hover:not(:disabled) { background: var(--ui-destructive-soft); }
+/* sizes: sm h-8 px-3 gap-1.5; xs (not shadcn's) h-7 */
+.btn-sm { height: 32px; padding: 0 12px; gap: 6px; font-size: 13px; }
+.btn-xs { height: 28px; padding: 0 8px; gap: 4px; font-size: 12px; }
+.btn-block { width: 100%; margin-top: 6px; }
+/* size: icon (size-9; the small ones size-7) */
+.icon-btn {
+  width: 28px; height: 28px; flex: none;
+  display: inline-grid; place-items: center;
+  border: 0; border-radius: var(--ui-radius-md); background: transparent; color: var(--ui-muted-foreground);
+  cursor: pointer; transition: background-color .15s, color .15s;
+}
+.icon-btn:hover:not(:disabled) { background: var(--ui-accent); color: var(--ui-accent-foreground); }
+.icon-btn:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.icon-btn:disabled { opacity: .3; cursor: default; }
+.icon-btn svg { width: 16px; height: 16px; }
+
+/* ---------------------------------------------------------------- Input, Select, Textarea */
+/* h-9 rounded-md border border-input bg-transparent px-3 py-1 shadow-xs; focus: border-ring ring-[3px] ring-ring/50 */
+input[type=text], input[type=email], input[type=date], input[type=time], input[type=number], input[type=search],
+input[type=url], input[type=tel], input[type=password], select, textarea {
+  height: 36px; width: 100%; min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--ui-input); border-radius: var(--ui-radius-md);
+  background: transparent; color: var(--ui-foreground);
+  box-shadow: var(--ui-shadow-xs);
+  font-family: inherit; font-size: 14px;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea { height: auto; padding: 8px 12px; line-height: 1.45; }
+@media screen and (prefers-color-scheme: dark) {
+  input[type=text], input[type=email], input[type=date], input[type=time], input[type=number], input[type=search],
+  input[type=url], input[type=tel], input[type=password], select, textarea { background-color: var(--ui-field-bg); }
+}
+input::placeholder, textarea::placeholder { color: var(--ui-muted-foreground); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ui-ring); box-shadow: var(--ui-focus); }
+input:disabled, select:disabled, textarea:disabled { opacity: .5; cursor: not-allowed; }
+/* Select: shadcn's trigger, with its chevron */
+select {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 16px;
+}
+select option { background: var(--ui-popover); color: var(--ui-popover-foreground); }
+input[type=color] {
+  width: 36px; height: 36px; flex: none; padding: 3px;
+  border: 1px solid var(--ui-input); border-radius: var(--ui-radius-md);
+  background: transparent; box-shadow: var(--ui-shadow-xs); cursor: pointer;
+}
+input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type=color]::-webkit-color-swatch { border: 0; border-radius: var(--ui-radius-sm); }
+input[type=color]::-moz-color-swatch { border: 0; border-radius: var(--ui-radius-sm); }
+
+/* ---------------------------------------------------------------- Checkbox */
+/* size-4 rounded-[4px] border border-input shadow-xs; checked: bg-primary border-primary, a check */
+input[type=checkbox] {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; flex: none; margin: 0;
+  display: inline-grid; place-content: center;
+  border: 1px solid var(--ui-input); border-radius: 4px;
+  background: transparent; box-shadow: var(--ui-shadow-xs);
+  cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+input[type=checkbox]::before {
+  content: ''; width: 11px; height: 11px; background: var(--ui-primary-foreground);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scale(0); transition: transform .1s;
+}
+input[type=checkbox]:checked { background: var(--ui-primary); border-color: var(--ui-primary); }
+input[type=checkbox]:checked::before { transform: scale(1); }
+input[type=checkbox]:focus-visible { outline: none; border-color: var(--ui-ring); box-shadow: var(--ui-focus); }
+input[type=checkbox]:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------------------------------------------------------------- Card */
+/* rounded-xl border bg-card shadow-sm */
+.card {
+  background: var(--ui-card); color: var(--ui-card-foreground);
+  border: 1px solid var(--ui-border); border-radius: var(--ui-radius-xl);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+/* ---------------------------------------------------------------- Popover, Dropdown Menu */
+/* Popover: rounded-md border bg-popover p-4 shadow-md. Menu items: rounded-sm px-2 py-1.5 text-sm, hover bg-accent */
+.popover {
+  background: var(--ui-popover); color: var(--ui-popover-foreground);
+  border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md);
+  box-shadow: var(--ui-shadow-md);
+  animation: ui-pop-in .12s ease-out;
+}
+@keyframes ui-pop-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .popover { animation: none; } }
+.menu button:not(.swatch) {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border: 0; border-radius: var(--ui-radius-sm);
+  background: transparent; color: inherit; text-align: left; cursor: pointer; font-size: 14px;
+}
+.menu button:not(.swatch):hover:not(:disabled), .menu button:not(.swatch):focus-visible { background: var(--ui-accent); color: var(--ui-accent-foreground); outline: none; }
+.menu button:disabled { opacity: .5; cursor: default; }
+.menu button small { color: var(--ui-muted-foreground); margin-left: auto; font-size: 12px; }
+.menu button.danger { color: var(--ui-destructive); }
+.menu button.danger:hover { background: var(--ui-destructive-soft) !important; }
+.menu svg { width: 16px; height: 16px; color: var(--ui-muted-foreground); }
+.menu .danger svg { color: var(--ui-destructive); }
+.menu-sep { height: 1px; background: var(--ui-border); margin: 4px -4px; }
+/* DropdownMenuLabel: px-2 py-1.5 text-sm font-medium */
+.menu-label { font-size: 12px; font-weight: 500; color: var(--ui-muted-foreground); padding: 6px 8px 4px; text-transform: none; letter-spacing: 0; }
+
+/* ---------------------------------------------------------------- Dialog */
+/* Overlay bg-black/50; content rounded-lg border p-6 shadow-lg; title text-lg font-semibold; description text-sm muted */
+.modal-backdrop { background: rgb(0 0 0 / .5); animation: ui-fade-in .15s ease-out; }
+.modal {
+  background: var(--ui-background); color: var(--ui-foreground);
+  border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-lg);
+  padding: 24px;
+  animation: ui-pop-in .15s ease-out;
+}
+.modal h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.modal-body { color: var(--ui-muted-foreground); font-size: 14px; }
+.modal-actions { gap: 8px; margin-top: 20px; }
+@keyframes ui-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .modal, .modal-backdrop { animation: none; } }
+
+/* ---------------------------------------------------------------- Badge */
+/* rounded-md border px-2 py-0.5 text-xs font-medium; variants secondary, outline */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px;
+  border: 1px solid transparent; border-radius: var(--ui-radius-md);
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+  background: var(--ui-secondary); color: var(--ui-secondary-foreground);
+}
+.chip.ok { background: var(--ui-ok-bg); color: var(--ui-ok-text); border-color: var(--ui-ok-border); }
+.chip.warn { background: var(--ui-warn-bg); color: var(--ui-warn-text); border-color: var(--ui-warn-border); cursor: help; }
+
+/* ---------------------------------------------------------------- Toast (Sonner) */
+/* rounded-md border bg-popover text-popover-foreground shadow-lg p-4 text-sm */
+.toast {
+  background: var(--ui-popover); color: var(--ui-popover-foreground);
+  border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md);
+  box-shadow: var(--ui-shadow-lg);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  padding: 12px 16px; font-size: 14px; font-weight: 500;
+}
+.toast.error { background: var(--ui-popover); color: var(--ui-destructive); border-color: var(--ui-destructive-border); }
+
+/* ---------------------------------------------------------------- The shared top bar, side panel and switchers */
+.qf-top, qs-frame.appbar { background: var(--bar-bg); border-bottom: 1px solid var(--ui-border); }
+.qf-signin { border-radius: var(--ui-radius-md); border-color: var(--ui-border); box-shadow: var(--ui-shadow-xs); font-weight: 500; }
+.qf-signin:hover { background: var(--ui-accent); }
+.qf-icon { border-radius: var(--ui-radius-md); }
+.qf-avatar { background: var(--ui-primary); color: var(--ui-primary-foreground); }
+/* Sidebar: bg-sidebar border-r; menu buttons rounded-md text-sm, active bg-sidebar-accent font-medium */
+qs-sidenav { background: var(--ui-sidebar); border-right: 1px solid var(--ui-sidebar-border); }
+qs-sidenav .qs-nav a { border-radius: var(--ui-radius-md); }
+qs-sidenav .qs-nav a[aria-current="page"] { background: var(--ui-sidebar-accent); color: var(--ui-foreground); font-weight: 500; }
+qs-sidenav .qs-side-toggle { border-radius: var(--ui-radius-md); }
+.qs-switch-menu, .n5-switch-menu, .qs-group-menu {
+  border-radius: var(--ui-radius-md);
+  box-shadow: 0 0 0 1px var(--ui-border), var(--ui-shadow-md);
+}
+
+/* ---------------------------------------------------------------- Toggle */
+/* A button that stays on or off (aria-pressed), as shadcn's Toggle with variant outline: on is filled */
+.btn[aria-pressed] { background: var(--ui-background); border-color: var(--ui-border); color: var(--ui-muted-foreground); box-shadow: var(--ui-shadow-xs); }
+.btn[aria-pressed]:hover:not(:disabled) { background: var(--ui-accent); color: var(--ui-foreground); }
+.btn[aria-pressed="true"] { background: var(--ui-secondary-strong); border-color: var(--ui-secondary-strong); color: var(--ui-foreground); }
+.btn[aria-pressed="true"]:hover:not(:disabled) { background: var(--ui-secondary-strong); }
