@@ -1,4 +1,4 @@
-/* qstored-shared b209090 · qstored-switcher.js · sha256:5b06a27dcda2e529 · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
+/* qstored-shared 4b77cef · qstored-switcher.js · sha256:e157dbdc64128820 · a copy: change it in no5tyle/qstored-shared, then run its scripts/sync.mjs */
 /*
   The qStored app switcher, at the top left of every qStored site, in place of its own icon:
 
@@ -211,7 +211,8 @@
 
   /* -------------------------------------------------------------- the group switcher */
 
-  const GROUP_SITE = 'https://group.qstored.org/';
+  // A group's pages, on the account site (they moved there from group.qstored.org)
+  const GROUP_PAGES = 'https://account.qstored.org/g/';
   /** A group's letter: its name's first word that isn't a number ("1st Wattle Creek Scouts" is W). */
   const initial = (name) => ((name.split(/\s+/).find((w) => /^[^\d]/.test(w)) || name.trim() || '?')[0]).toUpperCase();
 
@@ -272,7 +273,7 @@
         <div class="qs-switch-head" aria-hidden="true">Your groups</div>
         ${noneLabel ? item('', noneLabel, 'Not in a group') : ''}
         ${groups.map((g) => item(g.id, g.name, ROLE[g.role] ?? '')).join('')}
-        <a class="qs-switch-item qs-group-more" role="menuitem" href="${GROUP_SITE}#/new">
+        <a class="qs-switch-item qs-group-more" role="menuitem" href="${GROUP_PAGES}#/new">
           <span class="qs-group-initial qs-group-plus" aria-hidden="true">+</span>
           <span class="qs-switch-text"><span class="qs-switch-name">Start or join a group</span></span>
         </a>`;
